@@ -125,6 +125,12 @@ publishing {
     }
 }
 
+tasks.withType(PublishToMavenLocal).configureEach {
+    dependsOn 'bundleReleaseAar'
+}
+
 signing {
+    // Unsigned builds are allowed for local and JitPack publishing.
+    required = false
     sign publishing.publications
 }
